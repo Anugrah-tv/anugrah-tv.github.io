@@ -115,7 +115,21 @@ footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#82
 </div></section>
 <section id="projects"><div class="wrap reveal">
  <div class="section-title"><div class="eyebrow">04 / MY WORK</div><h2>My <span class="green">Projects</span></h2><p>Some of my practical work</p></div>
- <div class="grid"><article class="card"><div class="project-icon">⌘</div><h3>Web Based Network Scanner</h3><p class="muted">A browser-based network scanning project to explore network hosts and available services.</p><button class="btn" type="button" id="projectBtn">View Project ↗</button></article></div>
+ <div class="grid">
+  <article class="card">
+   <div class="project-icon">⌘</div>
+   <h3>Web Based Network Scanner</h3>
+   <p class="muted">A web-based network scanning project that provides a simple browser interface for examining devices and services on an authorised network.</p>
+   <p class="muted"><strong>Technologies:</strong> Python, Flask, Nmap, HTML, CSS</p>
+   <button class="btn" type="button" id="projectBtn">View Project Details ↗</button>
+  </article>
+ </div>
+ <div class="grid" style="margin-top:20px">
+  <article class="card"><h3>01. Host Discovery</h3><p class="muted">Explore host-discovery scans to identify devices that respond on a selected network range.</p></article>
+  <article class="card"><h3>02. Port & Service Information</h3><p class="muted">Use Nmap scan results to review discovered open ports and the services associated with them.</p></article>
+  <article class="card"><h3>03. Browser-Based Results</h3><p class="muted">Present scan information through a web interface, making results easier to view without working only in a command-line window.</p></article>
+  <article class="card"><h3>04. Monitoring Concepts</h3><p class="muted">Explore connectivity checks and ping-monitoring concepts to understand whether a host is reachable.</p></article>
+ </div>
 </div></section>
 <section id="internship"><div class="wrap reveal">
  <div class="section-title"><div class="eyebrow">05 / EXPERIENCE</div><h2>My <span class="green">Internship</span></h2></div>
@@ -132,8 +146,20 @@ footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#82
 <footer>© 2026 ANUGRAH T V | Cybersecurity Portfolio</footer>
 <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectTitle">
  <div class="modal-box"><button class="close" id="closeModal" aria-label="Close">&times;</button><div class="eyebrow">PROJECT DETAILS</div><h3 id="projectTitle">Web Based Network Scanner</h3>
-  <p>A web-based network scanner developed to identify active network hosts and discover available services through a browser interface.</p>
-  <p><strong>Technologies:</strong> Python, Flask, Nmap, HTML and CSS.</p><p><strong>Project focus:</strong> Network scanning, host discovery and monitoring concepts.</p><button class="btn" id="modalDone">Close</button>
+  <p>A browser-based network scanning project built to make basic network discovery easier to access through a web interface. The project uses a Python Flask backend to connect the website interface with Nmap scanning functionality.</p>
+  <p><strong>Project objectives</strong></p>
+  <ul class="muted">
+   <li>Provide a simple interface to start and view network scans.</li>
+   <li>Explore host discovery on a selected, authorised network.</li>
+   <li>Review open-port and service information returned by Nmap.</li>
+   <li>Present scan output in a more readable browser-based format.</li>
+   <li>Understand host reachability and ping-monitoring concepts.</li>
+  </ul>
+  <p><strong>How it works:</strong> The user interacts with the frontend, Flask handles the request on the backend, and Nmap performs the scan. The returned scan information can then be formatted and displayed in the browser.</p>
+  <p><strong>Technology stack:</strong> Python, Flask, Nmap, HTML and CSS.</p>
+  <p><strong>What I learned:</strong> Frontend-to-backend communication, integrating a command-line network tool into a web project, interpreting basic scan results and understanding network host and service discovery.</p>
+  <p class="muted"><strong>Note:</strong> Scanning should only be performed on networks and devices you own or have explicit permission to assess.</p>
+  <button class="btn" id="modalDone">Close</button>
  </div>
 </div>
 <button class="topbtn" id="topBtn" aria-label="Back to top">↑</button>
