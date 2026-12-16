@@ -1,372 +1,225 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110f">
+<meta name="description" content="ANUGRAH T V — Cybersecurity and BCA Graduate portfolio.">
+<title>ANUGRAH T V | Cybersecurity Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
-
-#cyber {
-  --blue:#00aaff;
-  --bg:#080d18;
-  --panel:#101a2c;
-  color:#eaf3ff;
-  background:var(--bg);
-  font-family:'Poppins',Arial,sans-serif;
-  margin:-10px;
-  line-height:1.7;
-}
-#cyber *{box-sizing:border-box}
-#cyber a{text-decoration:none;color:inherit}
-#cyber .wrap{max-width:1100px;margin:auto;padding:0 24px}
-#cyber .navbar{
-  position:sticky;top:0;z-index:20;
-  background:rgba(8,13,24,.96);
-  border-bottom:1px solid #1d3049;
-  backdrop-filter:blur(12px);
-}
-#cyber .navinner{
-  min-height:75px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-#cyber .logo{
-  font-family:Orbitron,sans-serif;
-  font-size:21px;color:var(--blue);font-weight:700;
-}
-#cyber .navlinks{display:flex;gap:23px;align-items:center}
-#cyber .navlinks a{font-size:13px;color:#c4d4e9;transition:.3s}
-#cyber .navlinks a:hover,#cyber .navlinks a.active{color:var(--blue)}
-#cyber .menu-btn{
-  display:none;background:none;color:white;
-  border:1px solid #31506e;padding:7px 12px;
-  border-radius:5px;font-size:20px;
-}
-#cyber section{padding:90px 0;scroll-margin-top:70px}
-#cyber .hero{min-height:590px;display:flex;align-items:center}
-#cyber .hero-content{max-width:750px}
-#cyber .eyebrow{color:var(--blue);letter-spacing:4px;font-size:12px;font-weight:600}
-#cyber h1{
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(36px,7vw,67px);
-  line-height:1.2;margin:20px 0;
-}
-#cyber h1 span,#cyber .blue{color:var(--blue)}
-#cyber .typing{color:var(--blue);font-size:20px;min-height:35px}
-#cyber .cursor{animation:blink .7s infinite}
+:root{--green:#18d99a;--green2:#00a978;--bg:#06100e;--panel:#0c1b17;--text:#e8fff6;--muted:#a0b9af;--line:#1a3b30}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,calc(100% - 42px));margin:auto}
+.navbar{position:sticky;top:0;z-index:20;background:rgba(6,16,14,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:700 21px Orbitron,sans-serif;color:var(--green);letter-spacing:1px}
+.navlinks{display:flex;align-items:center;gap:22px}
+.navlinks a{font-size:13px;color:#c3d8cf;transition:color .25s}
+.navlinks a:hover,.navlinks a.active{color:var(--green)}
+.menu-btn{display:none;background:transparent;color:white;border:1px solid #315447;padding:7px 12px;border-radius:6px;font-size:20px}
+section{padding:88px 0;scroll-margin-top:70px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;display:flex;align-items:center;border-bottom:1px solid rgba(24,217,154,.12);background:radial-gradient(ellipse at 78% 48%,rgba(0,170,120,.12),transparent 42%)}
+#networkCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px;padding-top:20px;padding-bottom:20px}
+.eyebrow{color:var(--green);letter-spacing:4px;font-size:12px;font-weight:600}
+h1{font:700 clamp(36px,7vw,66px)/1.2 Orbitron,sans-serif;margin:20px 0}
+h1 span,.green{color:var(--green)}
+.typing{color:var(--green);font-size:20px;min-height:35px}
+.cursor{animation:blink .7s infinite}
 @keyframes blink{50%{opacity:0}}
-#cyber .description{color:#a8bad1;max-width:680px;font-size:15px}
-#cyber .btn{
-  display:inline-block;padding:12px 23px;margin:18px 10px 0 0;
-  background:var(--blue);color:#04101d!important;
-  border:1px solid var(--blue);border-radius:5px;
-  font-weight:600;font-size:13px;transition:.3s;
-}
-#cyber .btn:hover{background:transparent;color:var(--blue)!important;transform:translateY(-3px);box-shadow:0 0 18px #008cff55}
-#cyber .btn.outline{background:transparent;color:var(--blue)!important}
-#cyber .section-title{text-align:center;margin-bottom:45px}
-#cyber .section-title h2{font-size:32px;margin:8px 0}
-#cyber .section-title p{color:#8297b3;font-size:13px}
-#cyber .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-#cyber .card{
-  background:var(--panel);border:1px solid #203650;
-  border-radius:10px;padding:25px;transition:.35s;
-}
-#cyber .card:hover{
-  transform:translateY(-8px);
-  border-color:var(--blue);
-  box-shadow:0 10px 30px #008cff18;
-}
-#cyber .card h3{color:var(--blue);font-size:18px}
-#cyber .muted{color:#a6b7cd;font-size:14px}
-#cyber .tag{
-  display:inline-block;background:#10243b;
-  color:#a9dcff;border:1px solid #23476a;
-  padding:8px 14px;margin:6px;border-radius:5px;font-size:13px;
-  transition:.3s;
-}
-#cyber .tag:hover{background:#087fcb;color:white}
-#cyber .project-icon{font-size:32px;margin-bottom:10px}
-#cyber .reveal{opacity:0;transform:translateY(35px);transition:opacity .7s,transform .7s}
-#cyber .reveal.show{opacity:1;transform:translateY(0)}
-#cyber .contact{text-align:center}
-#cyber footer{padding:25px;text-align:center;border-top:1px solid #203650;color:#8297b3;font-size:12px}
-#cyber .modal{
-  display:none;position:fixed;inset:0;z-index:100;
-  background:#000c;align-items:center;justify-content:center;padding:20px;
-}
-#cyber .modal.open{display:flex}
-#cyber .modal-box{
-  background:#101b2d;border:1px solid var(--blue);
-  padding:30px;border-radius:12px;max-width:550px;width:100%;
-  position:relative;animation:pop .3s ease;
-}
-@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-#cyber .close{
-  position:absolute;right:18px;top:12px;
-  border:0;background:none;color:white;font-size:27px;cursor:pointer;
-}
-#cyber .modal-box h3{color:var(--blue)}
-#cyber .modal-box p{color:#b4c5db;font-size:14px}
-#cyber .topbtn{
-  position:fixed;bottom:20px;right:20px;z-index:15;
-  background:var(--blue);color:#06111e;border:0;
-  padding:11px 15px;border-radius:50%;cursor:pointer;
-  display:none;
-}
-@media(max-width:750px){
-  #cyber .menu-btn{display:block}
-  #cyber .navlinks{
-    display:none;position:absolute;top:75px;left:0;width:100%;
-    background:#0c1524;padding:20px 25px;
-    flex-direction:column;align-items:flex-start;gap:17px;
-    border-bottom:1px solid #203650;
-  }
-  #cyber .navlinks.open{display:flex}
-  #cyber .hero{min-height:510px}
-  #cyber section{padding:65px 0}
+.description{color:var(--muted);max-width:680px;font-size:15px}
+.btn{display:inline-block;padding:12px 22px;margin:18px 10px 0 0;background:var(--green);color:#04140e;border:1px solid var(--green);border-radius:5px;font-weight:600;font-size:13px;transition:.25s;cursor:pointer;font-family:inherit}
+.btn:hover{background:transparent;color:var(--green);transform:translateY(-3px);box-shadow:0 0 20px #00d99a33}
+.btn.outline{background:transparent;color:var(--green)}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title h2{font-size:32px;margin:8px 0}
+.section-title p{color:#829b90;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{height:100%;background:linear-gradient(145deg,#0d201a,#0a1714);border:1px solid var(--line);border-radius:10px;padding:25px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 12px 30px #00a97816}
+.card h3{color:var(--green);font-size:18px;margin-top:0}
+.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#102a21;color:#b7f7df;border:1px solid #245541;padding:8px 14px;margin:6px;border-radius:5px;font-size:13px;transition:.25s}
+.tag:hover{background:#087d59;color:white}
+.project-icon{font-size:32px;margin-bottom:10px;color:var(--green)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.contact{text-align:center}
+footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#829b90;font-size:12px}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#000c;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#0c1b17;border:1px solid var(--green);padding:30px;border-radius:12px;max-width:550px;width:100%;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{color:var(--green)}
+.modal-box p{color:#b4c5db;font-size:14px}
+.close{position:absolute;right:18px;top:12px;border:0;background:none;color:white;font-size:27px;cursor:pointer}
+.topbtn{position:fixed;bottom:20px;right:20px;z-index:15;background:var(--green);color:#06110e;border:0;padding:11px 15px;border-radius:50%;cursor:pointer;display:none}
+@media(max-width:760px){
+ .menu-btn{display:block}
+ .navlinks{display:none;position:absolute;top:72px;left:0;width:100%;background:#091712;padding:20px 25px;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}
+ .navlinks.open{display:flex}
+ .hero{min-height:570px}
+ section{padding:65px 0}
+ #networkCanvas{opacity:.8}
 }
 @media(prefers-reduced-motion:reduce){
-  #cyber *,#cyber *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
-
-<div id="cyber">
+</head>
+<body>
 <header class="navbar">
  <div class="wrap navinner">
   <a class="logo" href="#home">ANUGRAH<span style="color:white">.</span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-  <nav class="navlinks" id="navLinks">
-   <a href="#home" class="active">Home</a>
-   <a href="#about">About</a>
-   <a href="#skills">Skills</a>
-   <a href="#tools">Tools</a>
-   <a href="#projects">Projects</a>
-   <a href="#internship">Internship</a>
-   <a href="#contact">Contact</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+   <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#internship">Internship</a><a href="#contact">Contact</a>
   </nav>
  </div>
 </header>
-
 <main>
 <section class="hero" id="home">
+ <canvas id="networkCanvas" aria-hidden="true"></canvas>
  <div class="wrap hero-content">
   <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
   <h1>Hi, I'm <span>ANUGRAH T V</span></h1>
   <div class="typing"><span id="typingText"></span><span class="cursor">|</span></div>
-  <p class="description">
-   A BCA graduate interested in cybersecurity, networking and technology.
-   Exploring security concepts and building practical technical skills.
-  </p>
+  <p class="description">A BCA graduate interested in cybersecurity, networking and technology. Exploring security concepts and building practical technical skills.</p>
   <a class="btn" href="#projects">Explore Projects ↗</a>
   <a class="btn outline" href="#contact">Contact Me</a>
  </div>
 </section>
-
-<section id="about">
- <div class="wrap reveal">
-  <div class="section-title">
-   <div class="eyebrow">01 / INTRODUCTION</div>
-   <h2>About <span class="blue">Me</span></h2>
-   <p>Get to know me</p>
-  </div>
-  <div class="card">
-   <p class="muted">
-    I am a BCA graduate with an interest in cybersecurity and network security.
-    I have been developing my knowledge of networking fundamentals, security
-    tools and security operations. I enjoy hands-on learning, exploring
-    technical concepts and working on practical projects to improve my skills.
-   </p>
-  </div>
+<section id="about"><div class="wrap reveal">
+ <div class="section-title"><div class="eyebrow">01 / INTRODUCTION</div><h2>About <span class="green">Me</span></h2><p>Get to know me</p></div>
+ <div class="card"><p class="muted">I am a BCA graduate with an interest in cybersecurity and network security. I have been developing my knowledge of networking fundamentals, security tools and security operations. I enjoy hands-on learning, exploring technical concepts and working on practical projects to improve my skills.</p></div>
+</div></section>
+<section id="skills"><div class="wrap reveal">
+ <div class="section-title"><div class="eyebrow">02 / MY EXPERTISE</div><h2>Technical <span class="green">Skills</span></h2><p>Areas I have studied and practised</p></div>
+ <div class="grid">
+  <article class="card"><h3>Networking</h3><p class="muted">OSI Model, TCP/IP, subnetting, DNS, DHCP, ARP, TCP and UDP.</p></article>
+  <article class="card"><h3>Security Fundamentals</h3><p class="muted">Network scanning concepts, vulnerability awareness and security monitoring fundamentals.</p></article>
+  <article class="card"><h3>Web Development</h3><p class="muted">HTML, CSS, JavaScript and basic understanding of backend workflows.</p></article>
  </div>
-</section>
-
-<section id="skills">
- <div class="wrap reveal">
-  <div class="section-title">
-   <div class="eyebrow">02 / MY EXPERTISE</div>
-   <h2>Technical <span class="blue">Skills</span></h2>
-   <p>Areas I have studied and practised</p>
-  </div>
-  <div class="grid">
-   <div class="card">
-    <h3>Networking</h3>
-    <p class="muted">OSI Model, TCP/IP, subnetting, DNS, DHCP, ARP, TCP and UDP.</p>
-   </div>
-   <div class="card">
-    <h3>Security Fundamentals</h3>
-    <p class="muted">Network scanning concepts, vulnerability awareness and security monitoring fundamentals.</p>
-   </div>
-   <div class="card">
-    <h3>Web Development</h3>
-    <p class="muted">HTML, CSS, JavaScript and basic understanding of backend workflows.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section id="tools">
- <div class="wrap reveal">
-  <div class="section-title">
-   <div class="eyebrow">03 / TECHNOLOGIES</div>
-   <h2>My <span class="blue">Tools</span></h2>
-   <p>Tools I have explored</p>
-  </div>
-  <div style="text-align:center">
-   <span class="tag">Nmap</span>
-   <span class="tag">Wireshark</span>
-   <span class="tag">Burp Suite</span>
-   <span class="tag">Metasploit</span>
-   <span class="tag">Kali Linux</span>
-  </div>
- </div>
-</section>
-
-<section id="projects">
- <div class="wrap reveal">
-  <div class="section-title">
-   <div class="eyebrow">04 / MY WORK</div>
-   <h2>My <span class="blue">Projects</span></h2>
-   <p>Some of my practical work</p>
-  </div>
-  <div class="grid">
-   <div class="card">
-    <div class="project-icon">⌘</div>
-    <h3>Web Based Network Scanner</h3>
-    <p class="muted">A browser-based network scanning project to explore network hosts and available services.</p>
-    <button class="btn" type="button" id="projectBtn">View Project ↗</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<section id="internship">
- <div class="wrap reveal">
-  <div class="section-title">
-   <div class="eyebrow">05 / EXPERIENCE</div>
-   <h2>My <span class="blue">Internship</span></h2>
-  </div>
-  <div class="card">
-   <h3>Full-Stack Development Intern</h3>
-   <p><strong>EduPhoenix Solutions | Bengaluru</strong></p>
-   <p class="muted">
-    Gained practical exposure to developing responsive web pages using HTML,
-    CSS and JavaScript. Learned about backend workflows, database integration,
-    debugging, layout testing and API communication.
-   </p>
-  </div>
- </div>
-</section>
-
-<section id="contact">
- <div class="wrap reveal contact">
-  <div class="eyebrow">06 / LET'S CONNECT</div>
-  <h2>Contact <span class="blue">Me</span></h2>
-  <p class="muted">Have an opportunity or want to connect? Feel free to reach out.</p>
-  <a class="btn" href="mailto:anugrahtv39@gmail.com">✉ Email Me</a>
-  <a class="btn outline" href="https://github.com/Anugrah-tv" target="_blank" rel="noopener">GitHub ↗</a>
-  <a class="btn outline" href="https://www.linkedin.com/in/anugrah-tv-23898141a/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  <p class="muted">Kannur, Kerala, India</p>
- </div>
-</section>
+</div></section>
+<section id="tools"><div class="wrap reveal">
+ <div class="section-title"><div class="eyebrow">03 / TECHNOLOGIES</div><h2>My <span class="green">Tools</span></h2><p>Tools I have explored</p></div>
+ <div style="text-align:center"><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Kali Linux</span></div>
+</div></section>
+<section id="projects"><div class="wrap reveal">
+ <div class="section-title"><div class="eyebrow">04 / MY WORK</div><h2>My <span class="green">Projects</span></h2><p>Some of my practical work</p></div>
+ <div class="grid"><article class="card"><div class="project-icon">⌘</div><h3>Web Based Network Scanner</h3><p class="muted">A browser-based network scanning project to explore network hosts and available services.</p><button class="btn" type="button" id="projectBtn">View Project ↗</button></article></div>
+</div></section>
+<section id="internship"><div class="wrap reveal">
+ <div class="section-title"><div class="eyebrow">05 / EXPERIENCE</div><h2>My <span class="green">Internship</span></h2></div>
+ <div class="card"><h3>Full-Stack Development Intern</h3><p><strong>EduPhoenix Solutions | Bengaluru</strong></p><p class="muted">Gained practical exposure to developing responsive web pages using HTML, CSS and JavaScript. Learned about backend workflows, database integration, debugging, layout testing and API communication.</p></div>
+</div></section>
+<section id="contact"><div class="wrap reveal contact">
+ <div class="eyebrow">06 / LET'S CONNECT</div><h2>Contact <span class="green">Me</span></h2><p class="muted">Have an opportunity or want to connect? Feel free to reach out.</p>
+ <a class="btn" href="mailto:anugrahtv39@gmail.com">✉ Email Me</a>
+ <a class="btn outline" href="https://github.com/Anugrah-tv" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+ <a class="btn outline" href="https://www.linkedin.com/in/anugrah-tv-23898141a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+ <p class="muted">Kannur, Kerala, India</p>
+</div></section>
 </main>
-
 <footer>© 2026 ANUGRAH T V | Cybersecurity Portfolio</footer>
-
 <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectTitle">
- <div class="modal-box">
-  <button class="close" id="closeModal" aria-label="Close">&times;</button>
-  <div class="eyebrow">PROJECT DETAILS</div>
-  <h3 id="projectTitle">Web Based Network Scanner</h3>
-  <p>
-   A web-based network scanner developed to identify active network hosts
-   and discover available services through a browser interface.
-  </p>
-  <p><strong>Technologies:</strong> Python, Flask, Nmap, HTML and CSS.</p>
-  <p><strong>Project focus:</strong> Network scanning, host discovery and monitoring concepts.</p>
-  <button class="btn" id="modalDone">Close</button>
+ <div class="modal-box"><button class="close" id="closeModal" aria-label="Close">&times;</button><div class="eyebrow">PROJECT DETAILS</div><h3 id="projectTitle">Web Based Network Scanner</h3>
+  <p>A web-based network scanner developed to identify active network hosts and discover available services through a browser interface.</p>
+  <p><strong>Technologies:</strong> Python, Flask, Nmap, HTML and CSS.</p><p><strong>Project focus:</strong> Network scanning, host discovery and monitoring concepts.</p><button class="btn" id="modalDone">Close</button>
  </div>
 </div>
-
 <button class="topbtn" id="topBtn" aria-label="Back to top">↑</button>
-</div>
-
 <script>
-(function(){
- const root=document.getElementById('cyber');
- if(!root || root.dataset.ready==='yes') return;
- root.dataset.ready='yes';
-
- const typing=root.querySelector('#typingText');
+(() => {
+ const typing=document.getElementById('typingText');
  const words=['Cybersecurity','Network Security','Security Operations'];
- let word=0,letter=0,deleting=false;
-
+ let word=0,letter=0,deleting=false,typeTimer;
  function type(){
-  if(!typing)return;
-  const current=words[word];
-  typing.textContent=current.substring(0,letter);
-  if(!deleting){
-   letter++;
-   if(letter>current.length){deleting=true;setTimeout(type,1300);return;}
-  }else{
-   letter--;
-   if(letter<0){letter=0;deleting=false;word=(word+1)%words.length;}
-  }
-  setTimeout(type,deleting?45:90);
+  const current=words[word];typing.textContent=current.substring(0,letter);
+  if(!deleting){letter++;if(letter>current.length){deleting=true;typeTimer=setTimeout(type,1300);return;}}
+  else{letter--;if(letter<0){letter=0;deleting=false;word=(word+1)%words.length;}}
+  typeTimer=setTimeout(type,deleting?45:90);
  }
- type();
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) type();
+ else typing.textContent=words[0];
 
- const menu=root.querySelector('#menuBtn');
- const nav=root.querySelector('#navLinks');
- menu.addEventListener('click',()=>{
-  nav.classList.toggle('open');
-  menu.textContent=nav.classList.contains('open')?'✕':'☰';
- });
- nav.querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click',()=>{
-   nav.classList.remove('open');
-   menu.textContent='☰';
-  });
- });
+ const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',String(open));});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false');}));
 
- const modal=root.querySelector('#projectModal');
- const openModal=()=>modal.classList.add('open');
+ const modal=document.getElementById('projectModal');
  const closeModal=()=>modal.classList.remove('open');
- root.querySelector('#projectBtn').addEventListener('click',openModal);
- root.querySelector('#closeModal').addEventListener('click',closeModal);
- root.querySelector('#modalDone').addEventListener('click',closeModal);
+ document.getElementById('projectBtn').addEventListener('click',()=>modal.classList.add('open'));
+ document.getElementById('closeModal').addEventListener('click',closeModal);
+ document.getElementById('modalDone').addEventListener('click',closeModal);
  modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
- const revealItems=root.querySelectorAll('.reveal');
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     entry.target.classList.add('show');
-     observer.unobserve(entry.target);
-    }
-   });
-  },{threshold:.12});
+ const revealItems=document.querySelectorAll('.reveal');
+ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}}),{threshold:.12});
   revealItems.forEach(el=>observer.observe(el));
- }else{
-  revealItems.forEach(el=>el.classList.add('show'));
- }
+ }else revealItems.forEach(el=>el.classList.add('show'));
 
- const links=nav.querySelectorAll('a');
- const sections=root.querySelectorAll('main section');
+ const links=nav.querySelectorAll('a'),sections=document.querySelectorAll('main section');
  if('IntersectionObserver' in window){
-  const sectionObserver=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     links.forEach(link=>{
-      link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id);
-     });
-    }
-   });
-  },{rootMargin:'-30% 0px -60% 0px'});
+  const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}),{rootMargin:'-30% 0px -60% 0px'});
   sections.forEach(section=>sectionObserver.observe(section));
  }
-
- const topBtn=root.querySelector('#topBtn');
- window.addEventListener('scroll',()=>{
-  topBtn.style.display=window.scrollY>400?'block':'none';
- },{passive:true});
+ const topBtn=document.getElementById('topBtn');
+ window.addEventListener('scroll',()=>{topBtn.style.display=window.scrollY>400?'block':'none';},{passive:true});
  topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+ // Subtle animated particle network and softly rotating digital globe.
+ const canvas=document.getElementById('networkCanvas'),ctx=canvas.getContext('2d');
+ const hero=document.querySelector('.hero');
+ let width=0,height=0,particles=[],raf=0,angle=0,dpr=1;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){
+  const rect=hero.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+  width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.max(35,Math.min(75,Math.floor(width/14)));
+  particles=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.6}));
+ }
+ function draw(){
+  ctx.clearRect(0,0,width,height);
+  // Particle connections
+  for(let i=0;i<particles.length;i++){
+   const p=particles[i];p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;
+   for(let j=i+1;j<particles.length;j++){
+    const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+    if(dist<105){ctx.beginPath();ctx.strokeStyle=`rgba(24,217,154,${.19*(1-dist/105)})`;ctx.lineWidth=.7;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+   }
+   ctx.beginPath();ctx.fillStyle='rgba(72,255,190,.8)';ctx.shadowColor='#18d99a';ctx.shadowBlur=8;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  }
+  // Globe is kept to the right so it does not compete with the heading.
+  const cx=width*.78,cy=height*.51,r=Math.min(width*.205,height*.34,190);
+  const glow=ctx.createRadialGradient(cx,cy,r*.1,cx,cy,r*1.25);
+  glow.addColorStop(0,'rgba(0,180,125,.10)');glow.addColorStop(.75,'rgba(0,180,125,.035)');glow.addColorStop(1,'rgba(0,180,125,0)');
+  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,r*1.25,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(24,217,154,.32)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+  // Latitude ellipses and rotating longitude curves
+  for(let k=1;k<=3;k++){ctx.beginPath();ctx.ellipse(cx,cy,r,r*k/4,0,0,Math.PI*2);ctx.strokeStyle='rgba(24,217,154,.18)';ctx.stroke();}
+  for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(cx,cy,Math.max(8,Math.abs(Math.cos(angle+k*Math.PI/3))*r),r,0,0,Math.PI*2);ctx.strokeStyle='rgba(24,217,154,.22)';ctx.stroke();}
+  // Small nodes on the globe
+  for(let i=0;i<18;i++){const a=i*2.399+angle,lat=Math.sin(i*1.7)*.85;const x=cx+Math.cos(a)*r*Math.sqrt(1-lat*lat),y=cy+lat*r;ctx.beginPath();ctx.fillStyle='rgba(95,255,195,.8)';ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fill();}
+  angle+=.003;
+  if(!reduced)raf=requestAnimationFrame(draw);
+ }
+ resize();draw();
+ window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();if(!reduced)draw();});
 })();
 </script>
+</body>
+</html>
