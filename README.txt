@@ -1,4 +1,4 @@
-ANUGRAH T V MULTI-PAGE PORTFOLIO
+ANUGRAH T V PORTFOLIO
 
 Open index.html to start. Each navigation item opens its own page: about.html, skills.html, tools.html, projects.html, internship.html, contact.html.
 
