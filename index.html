@@ -10,99 +10,60 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#18d99a;--green2:#00a978;--bg:#06100e;--panel:#0c1b17;--text:#e8fff6;--muted:#a0b9af;--line:#1a3b30}
+:root{--green:#18d99a;--bg:#06100e;--panel:#0c1b17;--text:#e8fff6;--muted:#a0b9af;--line:#1a3b30;--purple:#9875ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif;line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1100px,calc(100% - 42px));margin:auto}
-.navbar{position:sticky;top:0;z-index:20;background:rgba(6,16,14,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navbar{position:sticky;top:0;z-index:20;background:rgba(5,7,17,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(139,92,246,.18)}
 .navinner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font:700 21px Orbitron,sans-serif;color:var(--green);letter-spacing:1px}
-.navlinks{display:flex;align-items:center;gap:22px}
-.navlinks a{font-size:13px;color:#c3d8cf;transition:color .25s}
-.navlinks a:hover,.navlinks a.active{color:var(--green)}
-.menu-btn{display:none;background:transparent;color:white;border:1px solid #315447;padding:7px 12px;border-radius:6px;font-size:20px}
-section{padding:88px 0;scroll-margin-top:70px}
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;display:flex;align-items:center;border-bottom:1px solid rgba(24,217,154,.12);background:radial-gradient(ellipse at 78% 48%,rgba(0,170,120,.12),transparent 42%)}
+.logo{font:700 21px Orbitron,sans-serif;color:var(--green);letter-spacing:1px;white-space:nowrap}
+.navlinks{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(167,139,250,.18);border-radius:999px;background:rgba(15,18,35,.55);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.navlinks a{font-size:13px;color:#cbd5e1;padding:9px 15px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
+.navlinks a:hover,.navlinks a.active{background:linear-gradient(120deg,#7c3aed,#4f46e5);color:white;box-shadow:0 0 20px rgba(99,102,241,.22);transform:translateY(-1px)}
+.menu-btn{display:none;background:transparent;color:white;border:1px solid #315447;padding:7px 12px;border-radius:6px;font-size:20px;cursor:pointer}
+section{padding:88px 0;scroll-margin-top:78px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center;border-bottom:1px solid rgba(24,217,154,.12);background:radial-gradient(ellipse at 78% 48%,rgba(99,102,241,.16),transparent 42%),radial-gradient(ellipse at 20% 20%,rgba(139,92,246,.08),transparent 45%)}
 #networkCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero-content{position:relative;z-index:1;max-width:760px;padding-top:20px;padding-bottom:20px}
-.eyebrow{color:var(--green);letter-spacing:4px;font-size:12px;font-weight:600}
-h1{font:700 clamp(36px,7vw,66px)/1.2 Orbitron,sans-serif;margin:20px 0}
-h1 span,.green{color:var(--green)}
+.hero-content{position:relative;z-index:1;width:100%;max-width:760px;padding:70px 0}
+.eyebrow{color:var(--green);letter-spacing:3px;font-size:12px;font-weight:600}
+h1{font:700 clamp(36px,6vw,66px)/1.2 Orbitron,sans-serif;margin:20px 0;overflow-wrap:anywhere}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.4px #a78bfa;background:linear-gradient(90deg,#a78bfa,#818cf8,#c4b5fd);background-clip:text;-webkit-background-clip:text;animation:strokeFill 1.6s ease-out .2s forwards;clip-path:inset(0 100% 0 0)}
+@keyframes strokeFill{to{clip-path:inset(0 0 0 0);-webkit-text-stroke-color:transparent}}
 .typing{color:var(--green);font-size:20px;min-height:35px}
-.cursor{animation:blink .7s infinite}
-@keyframes blink{50%{opacity:0}}
+.cursor{animation:blink .7s infinite}@keyframes blink{50%{opacity:0}}
 .description{color:var(--muted);max-width:680px;font-size:15px}
-.btn{display:inline-block;padding:12px 22px;margin:18px 10px 0 0;background:var(--green);color:#04140e;border:1px solid var(--green);border-radius:5px;font-weight:600;font-size:13px;transition:.25s;cursor:pointer;font-family:inherit}
+.btn{display:inline-block;padding:12px 22px;margin:18px 10px 0 0;background:linear-gradient(120deg,#8b5cf6,#6366f1);color:#fff;border:1px solid #8b5cf6;border-radius:5px;font-weight:600;font-size:13px;transition:.25s;cursor:pointer;font-family:inherit}
 .btn:hover{background:transparent;color:var(--green);transform:translateY(-3px);box-shadow:0 0 20px #00d99a33}
-.btn.outline{background:transparent;color:var(--green)}
+.btn.outline{background:transparent;color:#a78bfa;border-color:#6252a8}
 .section-title{text-align:center;margin-bottom:42px}
-.section-title h2{font-size:32px;margin:8px 0}
+.section-title h2{font:600 clamp(26px,4vw,34px) Orbitron,sans-serif;margin:8px 0}
+.section-title h2 span,.green{color:var(--green)}
 .section-title p{color:#829b90;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{height:100%;background:linear-gradient(145deg,#0d201a,#0a1714);border:1px solid var(--line);border-radius:10px;padding:25px;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
+.card{height:100%;background:linear-gradient(145deg,#10152a,#090d1b);border:1px solid #242b49;border-radius:10px;padding:25px;transition:.3s}
 .card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 12px 30px #00a97816}
 .card h3{color:var(--green);font-size:18px;margin-top:0}
 .muted{color:var(--muted);font-size:14px}
-.tag{display:inline-block;background:#102a21;color:#b7f7df;border:1px solid #245541;padding:8px 14px;margin:6px;border-radius:5px;font-size:13px;transition:.25s}
+.tag{display:inline-block;background:#15172e;color:#d8ccff;border:1px solid #3a3266;padding:8px 14px;margin:6px;border-radius:5px;font-size:13px;transition:.25s}
 .tag:hover{background:#087d59;color:white}
 .project-icon{font-size:32px;margin-bottom:10px;color:var(--green)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.show{opacity:1;transform:translateY(0)}
 .contact{text-align:center}
-footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#829b90;font-size:12px}
+footer{padding:25px;text-align:center;border-top:1px solid #242b49;color:#829b90;font-size:12px}
 .modal{display:none;position:fixed;inset:0;z-index:100;background:#000c;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-box{background:#0c1b17;border:1px solid var(--green);padding:30px;border-radius:12px;max-width:550px;width:100%;position:relative;animation:pop .25s ease}
+.modal-box{background:#0c1020;border:1px solid #8b5cf6;padding:30px;border-radius:12px;max-width:550px;width:100%;max-height:90vh;overflow:auto;position:relative;animation:pop .25s ease}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 .modal-box h3{color:var(--green)}
 .modal-box p{color:#b4c5db;font-size:14px}
 .close{position:absolute;right:18px;top:12px;border:0;background:none;color:white;font-size:27px;cursor:pointer}
 .topbtn{position:fixed;bottom:20px;right:20px;z-index:15;background:var(--green);color:#06110e;border:0;padding:11px 15px;border-radius:50%;cursor:pointer;display:none}
-@media(max-width:760px){
- .menu-btn{display:block}
- .navlinks{display:none;position:absolute;top:72px;left:0;width:100%;background:#091712;padding:20px 25px;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}
- .navlinks.open{display:flex}
- .hero{min-height:570px}
- section{padding:65px 0}
- #networkCanvas{opacity:.8}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{animation:none!important;transition:none!important}
- .reveal{opacity:1;transform:none}
-}
-<<<<<<< HEAD
-
-/* React Bits-inspired standalone effects: glass pill navigation, stroke heading, logo loop and magic rings */
-.navbar{background:rgba(5,7,17,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(139,92,246,.18)}
-.navlinks{gap:8px;padding:8px 10px;border:1px solid rgba(167,139,250,.18);border-radius:999px;background:rgba(15,18,35,.55);box-shadow:inset 0 1px rgba(255,255,255,.04)}
-.navlinks a{padding:9px 15px;border-radius:999px;color:#cbd5e1;transition:background .3s,color .3s,transform .3s}
-.navlinks a:hover,.navlinks a.active{background:linear-gradient(120deg,#7c3aed,#4f46e5);color:white;box-shadow:0 0 20px rgba(99,102,241,.22);transform:translateY(-1px)}
-.hero{background:radial-gradient(ellipse at 78% 48%,rgba(99,102,241,.16),transparent 42%),radial-gradient(ellipse at 20% 20%,rgba(139,92,246,.08),transparent 45%)}
-.hero h1 span{color:transparent;-webkit-text-stroke:1.4px #a78bfa;background:linear-gradient(90deg,#a78bfa,#818cf8,#c4b5fd);background-clip:text;-webkit-background-clip:text;animation:strokeFill 1.6s ease-out .2s forwards;clip-path:inset(0 100% 0 0)}
-@keyframes strokeFill{to{clip-path:inset(0 0 0 0);-webkit-text-stroke-color:transparent}}
-.logo-loop{margin:28px auto 0;max-width:100%;overflow:hidden;position:relative;border:1px solid rgba(139,92,246,.16);border-radius:16px;background:rgba(10,13,28,.5);padding:15px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.logo-loop-track{display:flex;width:max-content;gap:44px;align-items:center;animation:logoDrift 24s linear infinite}
-.logo-loop:hover .logo-loop-track{animation-play-state:paused}
-.logo-chip{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#cbd5e1;font-size:14px;font-weight:600;letter-spacing:.4px}
-.logo-chip b{color:#a78bfa;font-size:18px}
-@keyframes logoDrift{to{transform:translateX(-50%)}}
-.card{background:linear-gradient(145deg,#10152a,#090d1b);border-color:#242b49}
-.tag{background:#15172e;color:#d8ccff;border-color:#3a3266}
-.btn{background:linear-gradient(120deg,#8b5cf6,#6366f1);border-color:#8b5cf6;color:#fff}
-.btn.outline{background:transparent;color:#a78bfa;border-color:#6252a8}
-.modal-box{background:#0c1020;border-color:#8b5cf6}
-footer{border-color:#242b49}
-@media(max-width:760px){.navlinks{border-radius:0;border-left:0;border-right:0;background:rgba(8,10,24,.96);padding:20px 25px}.navlinks a{padding:7px 14px}}
-
-
-.page-main{min-height:calc(100vh - 145px);padding:55px 0 80px}.page-main .hero{min-height:calc(100vh - 145px);border:0}.page-main section:not(.hero){padding:35px 0}.page-main .wrap.reveal{animation:pageIn .5s ease both}@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.navlinks a.active{background:linear-gradient(120deg,#7c3aed,#4f46e5);color:white}.navlinks a{white-space:nowrap}
-</style></head><body>
-<header class="navbar"><div class="wrap navinner"><a class="logo" href="index.html">ANUGRAH<span style="color:white">.</span></a><button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="tools.html">Tools</a><a href="projects.html">Projects</a><a href="internship.html">Internship</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="page-main"><section class="hero" id="home">
-=======
+@media(max-width:850px){.menu-btn{display:block}.navlinks{display:none;position:absolute;top:72px;left:0;width:100%;background:rgba(8,10,24,.96);padding:20px 25px;flex-direction:column;align-items:stretch;gap:10px;border-radius:0;border-left:0;border-right:0}.navlinks.open{display:flex}.navlinks a{text-align:center}.hero{min-height:570px}.hero-content{padding:65px 0}section{padding:65px 0}}
+@media(max-width:480px){.wrap{width:calc(100% - 30px)}.logo{font-size:18px}h1{font-size:clamp(34px,10vw,44px)}.typing{font-size:18px}.description{font-size:13px}.hero{min-height:560px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}h1 span{clip-path:none;color:#a78bfa;-webkit-text-stroke:0}}
 </style>
 </head>
 <body>
@@ -117,7 +78,6 @@ footer{border-color:#242b49}
 </header>
 <main>
 <section class="hero" id="home">
->>>>>>> a9c37af06f8d292ce6080406258f80011be9bf76
  <canvas id="networkCanvas" aria-hidden="true"></canvas>
  <div class="wrap hero-content">
   <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
@@ -125,23 +85,15 @@ footer{border-color:#242b49}
   <div class="typing"><span id="typingText"></span><span class="cursor">|</span></div>
   <p class="description">A BCA graduate interested in cybersecurity, networking and technology. Exploring security concepts and building practical technical skills.</p>
   <a class="btn" href="#projects">Explore Projects ↗</a>
-  <a class="btn outline" href="#contact">Contact Me</a>
+  <a class="btn outline" href="#contact">Contact Me →</a>
  </div>
-<<<<<<< HEAD
-</section></main><footer>© 2026 ANUGRAH T V | Cybersecurity Portfolio</footer>
-<script>(()=>{const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false');}));
-const typing=document.getElementById('typingText');if(typing&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const words=['Cybersecurity','Network Security','Security Operations'];let w=0,n=0,del=false;function type(){let word=words[w];typing.textContent=word.substring(0,n);if(!del){n++;if(n>word.length){del=true;setTimeout(type,1300);return;}}else{n--;if(n<0){n=0;del=false;w=(w+1)%words.length;}}setTimeout(type,del?45:90);}type();}
-const modal=document.getElementById('projectModal');if(modal){const close=()=>modal.classList.remove('open');document.getElementById('projectBtn').addEventListener('click',()=>modal.classList.add('open'));document.getElementById('closeModal').addEventListener('click',close);document.getElementById('modalDone').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});}
-const canvas=document.getElementById('networkCanvas');if(canvas){const ctx=canvas.getContext('2d'),hero=canvas.closest('.hero');let width=0,height=0,parts=[],angle=0,raf=0;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function resize(){const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;canvas.width=width*d;canvas.height=height*d;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(d,0,0,d,0,0);parts=Array.from({length:Math.max(35,Math.min(70,Math.floor(width/14)))},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.5}));}function draw(){ctx.clearRect(0,0,width,height);for(let i=0;i<parts.length;i++){const p=parts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;for(let j=i+1;j<parts.length;j++){const q=parts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<100){ctx.beginPath();ctx.strokeStyle=`rgba(139,92,246,${.18*(1-d/100)})`;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}ctx.beginPath();ctx.fillStyle='#a78bfa';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}const cx=width*.78,cy=height*.5,r=Math.min(width*.2,height*.32,180);for(let k=0;k<6;k++){ctx.beginPath();ctx.arc(cx,cy,r*(.34+k*.105)*(1+Math.sin(angle*2)*.025),0,Math.PI*2);ctx.strokeStyle=k%2?'rgba(99,102,241,.28)':'rgba(168,85,247,.32)';ctx.lineWidth=1.3;ctx.stroke();}ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(167,139,250,.35)';ctx.stroke();angle+=.003;if(!reduced)raf=requestAnimationFrame(draw);}resize();draw();window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();if(!reduced)draw();});}
-})();</script></body></html>
-=======
 </section>
 <section id="about"><div class="wrap reveal">
- <div class="section-title"><div class="eyebrow">01 / INTRODUCTION</div><h2>About <span class="green">Me</span></h2><p>Get to know me</p></div>
+ <div class="section-title"><div class="eyebrow">01 / INTRODUCTION</div><h2>About <span>Me</span></h2><p>Get to know me</p></div>
  <div class="card"><p class="muted">I am a BCA graduate with an interest in cybersecurity and network security. I have been developing my knowledge of networking fundamentals, security tools and security operations. I enjoy hands-on learning, exploring technical concepts and working on practical projects to improve my skills.</p></div>
 </div></section>
 <section id="skills"><div class="wrap reveal">
- <div class="section-title"><div class="eyebrow">02 / MY EXPERTISE</div><h2>Technical <span class="green">Skills</span></h2><p>Areas I have studied and practised</p></div>
+ <div class="section-title"><div class="eyebrow">02 / MY EXPERTISE</div><h2>Technical <span>Skills</span></h2><p>Areas I have studied and practised</p></div>
  <div class="grid">
   <article class="card"><h3>Networking</h3><p class="muted">OSI Model, TCP/IP, subnetting, DNS, DHCP, ARP, TCP and UDP.</p></article>
   <article class="card"><h3>Security Fundamentals</h3><p class="muted">Network scanning concepts, vulnerability awareness and security monitoring fundamentals.</p></article>
@@ -149,15 +101,14 @@ const canvas=document.getElementById('networkCanvas');if(canvas){const ctx=canva
  </div>
 </div></section>
 <section id="tools"><div class="wrap reveal">
- <div class="section-title"><div class="eyebrow">03 / TECHNOLOGIES</div><h2>My <span class="green">Tools</span></h2><p>Tools I have explored</p></div>
+ <div class="section-title"><div class="eyebrow">03 / TECHNOLOGIES</div><h2>My <span>Tools</span></h2><p>Tools I have explored</p></div>
  <div style="text-align:center"><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Kali Linux</span></div>
 </div></section>
 <section id="projects"><div class="wrap reveal">
- <div class="section-title"><div class="eyebrow">04 / MY WORK</div><h2>My <span class="green">Projects</span></h2><p>Some of my practical work</p></div>
+ <div class="section-title"><div class="eyebrow">04 / MY WORK</div><h2>My <span>Projects</span></h2><p>Some of my practical work</p></div>
  <div class="grid">
   <article class="card">
-   <div class="project-icon">⌘</div>
-   <h3>Web Based Network Scanner</h3>
+   <div class="project-icon">⌘</div><h3>Web Based Network Scanner</h3>
    <p class="muted">A web-based network scanning project that provides a simple browser interface for examining devices and services on an authorised network.</p>
    <p class="muted"><strong>Technologies:</strong> Python, Flask, Nmap, HTML, CSS</p>
    <button class="btn" type="button" id="projectBtn">View Project Details ↗</button>
@@ -165,13 +116,13 @@ const canvas=document.getElementById('networkCanvas');if(canvas){const ctx=canva
  </div>
  <div class="grid" style="margin-top:20px">
   <article class="card"><h3>01. Host Discovery</h3><p class="muted">Explore host-discovery scans to identify devices that respond on a selected network range.</p></article>
-  <article class="card"><h3>02. Port & Service Information</h3><p class="muted">Use Nmap scan results to review discovered open ports and the services associated with them.</p></article>
-  <article class="card"><h3>03. Browser-Based Results</h3><p class="muted">Present scan information through a web interface, making results easier to view without working only in a command-line window.</p></article>
+  <article class="card"><h3>02. Port &amp; Service Information</h3><p class="muted">Use Nmap scan results to review discovered open ports and the services associated with them.</p></article>
+  <article class="card"><h3>03. Browser-Based Results</h3><p class="muted">Present scan information through a web interface, making results easier to view in a browser.</p></article>
   <article class="card"><h3>04. Monitoring Concepts</h3><p class="muted">Explore connectivity checks and ping-monitoring concepts to understand whether a host is reachable.</p></article>
  </div>
 </div></section>
 <section id="internship"><div class="wrap reveal">
- <div class="section-title"><div class="eyebrow">05 / EXPERIENCE</div><h2>My <span class="green">Internship</span></h2></div>
+ <div class="section-title"><div class="eyebrow">05 / EXPERIENCE</div><h2>My <span>Internship</span></h2></div>
  <div class="card"><h3>Full-Stack Development Intern</h3><p><strong>EduPhoenix Solutions | Bengaluru</strong></p><p class="muted">Gained practical exposure to developing responsive web pages using HTML, CSS and JavaScript. Learned about backend workflows, database integration, debugging, layout testing and API communication.</p></div>
 </div></section>
 <section id="contact"><div class="wrap reveal contact">
@@ -187,105 +138,39 @@ const canvas=document.getElementById('networkCanvas');if(canvas){const ctx=canva
  <div class="modal-box"><button class="close" id="closeModal" aria-label="Close">&times;</button><div class="eyebrow">PROJECT DETAILS</div><h3 id="projectTitle">Web Based Network Scanner</h3>
   <p>A browser-based network scanning project built to make basic network discovery easier to access through a web interface. The project uses a Python Flask backend to connect the website interface with Nmap scanning functionality.</p>
   <p><strong>Project objectives</strong></p>
-  <ul class="muted">
-   <li>Provide a simple interface to start and view network scans.</li>
-   <li>Explore host discovery on a selected, authorised network.</li>
-   <li>Review open-port and service information returned by Nmap.</li>
-   <li>Present scan output in a more readable browser-based format.</li>
-   <li>Understand host reachability and ping-monitoring concepts.</li>
-  </ul>
+  <ul class="muted"><li>Provide a simple interface to start and view network scans.</li><li>Explore host discovery on a selected, authorised network.</li><li>Review open-port and service information returned by Nmap.</li><li>Present scan output in a more readable browser-based format.</li><li>Understand host reachability and ping-monitoring concepts.</li></ul>
   <p><strong>How it works:</strong> The user interacts with the frontend, Flask handles the request on the backend, and Nmap performs the scan. The returned scan information can then be formatted and displayed in the browser.</p>
   <p><strong>Technology stack:</strong> Python, Flask, Nmap, HTML and CSS.</p>
   <p><strong>What I learned:</strong> Frontend-to-backend communication, integrating a command-line network tool into a web project, interpreting basic scan results and understanding network host and service discovery.</p>
-  <p class="muted"><strong>Note:</strong> Scanning should only be performed on networks and devices you own or have explicit permission to assess.</p>
-  <button class="btn" id="modalDone">Close</button>
+  <p class="muted"><strong>Note:</strong> Scanning should only be performed on networks and devices you own or have explicit permission to assess.</p><button class="btn" id="modalDone">Close</button>
  </div>
 </div>
 <button class="topbtn" id="topBtn" aria-label="Back to top">↑</button>
 <script>
-(() => {
- const typing=document.getElementById('typingText');
- const words=['Cybersecurity','Network Security','Security Operations'];
- let word=0,letter=0,deleting=false,typeTimer;
- function type(){
-  const current=words[word];typing.textContent=current.substring(0,letter);
-  if(!deleting){letter++;if(letter>current.length){deleting=true;typeTimer=setTimeout(type,1300);return;}}
-  else{letter--;if(letter<0){letter=0;deleting=false;word=(word+1)%words.length;}}
-  typeTimer=setTimeout(type,deleting?45:90);
- }
- if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) type();
- else typing.textContent=words[0];
-
+(()=> {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const typing=document.getElementById('typingText'),words=['Cybersecurity','Network Security','Security Operations'];
+ let word=0,letter=0,deleting=false;
+ function type(){const current=words[word];typing.textContent=current.substring(0,letter);if(!deleting){letter++;if(letter>current.length){deleting=true;setTimeout(type,1300);return;}}else{letter--;if(letter<0){letter=0;deleting=false;word=(word+1)%words.length;}}setTimeout(type,deleting?45:90);}
+ if(!reduced)type();else typing.textContent=words[0];
  const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',String(open));});
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false');}));
-
- const modal=document.getElementById('projectModal');
- const closeModal=()=>modal.classList.remove('open');
+ const modal=document.getElementById('projectModal'),closeModal=()=>modal.classList.remove('open');
  document.getElementById('projectBtn').addEventListener('click',()=>modal.classList.add('open'));
- document.getElementById('closeModal').addEventListener('click',closeModal);
- document.getElementById('modalDone').addEventListener('click',closeModal);
- modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-
+ document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('modalDone').addEventListener('click',closeModal);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
  const revealItems=document.querySelectorAll('.reveal');
- if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}}),{threshold:.12});
-  revealItems.forEach(el=>observer.observe(el));
- }else revealItems.forEach(el=>el.classList.add('show'));
-
+ if('IntersectionObserver' in window&&!reduced){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}}),{threshold:.12});revealItems.forEach(el=>observer.observe(el));}else revealItems.forEach(el=>el.classList.add('show'));
  const links=nav.querySelectorAll('a'),sections=document.querySelectorAll('main section');
- if('IntersectionObserver' in window){
-  const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}),{rootMargin:'-30% 0px -60% 0px'});
-  sections.forEach(section=>sectionObserver.observe(section));
- }
- const topBtn=document.getElementById('topBtn');
- window.addEventListener('scroll',()=>{topBtn.style.display=window.scrollY>400?'block':'none';},{passive:true});
- topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-
- // Subtle animated particle network and softly rotating digital globe.
- const canvas=document.getElementById('networkCanvas'),ctx=canvas.getContext('2d');
- const hero=document.querySelector('.hero');
- let width=0,height=0,particles=[],raf=0,angle=0,dpr=1;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function resize(){
-  const rect=hero.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
-  width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-  canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.max(35,Math.min(75,Math.floor(width/14)));
-  particles=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.6}));
- }
- function draw(){
-  ctx.clearRect(0,0,width,height);
-  // Particle connections
-  for(let i=0;i<particles.length;i++){
-   const p=particles[i];p.x+=p.vx;p.y+=p.vy;
-   if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;
-   for(let j=i+1;j<particles.length;j++){
-    const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
-    if(dist<105){ctx.beginPath();ctx.strokeStyle=`rgba(24,217,154,${.19*(1-dist/105)})`;ctx.lineWidth=.7;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
-   }
-   ctx.beginPath();ctx.fillStyle='rgba(72,255,190,.8)';ctx.shadowColor='#18d99a';ctx.shadowBlur=8;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-  }
-  // Globe is kept to the right so it does not compete with the heading.
-  const cx=width*.78,cy=height*.51,r=Math.min(width*.205,height*.34,190);
-  const glow=ctx.createRadialGradient(cx,cy,r*.1,cx,cy,r*1.25);
-  glow.addColorStop(0,'rgba(0,180,125,.10)');glow.addColorStop(.75,'rgba(0,180,125,.035)');glow.addColorStop(1,'rgba(0,180,125,0)');
-  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,r*1.25,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='rgba(24,217,154,.32)';ctx.lineWidth=1;
-  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
-  // Latitude ellipses and rotating longitude curves
-  for(let k=1;k<=3;k++){ctx.beginPath();ctx.ellipse(cx,cy,r,r*k/4,0,0,Math.PI*2);ctx.strokeStyle='rgba(24,217,154,.18)';ctx.stroke();}
-  for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(cx,cy,Math.max(8,Math.abs(Math.cos(angle+k*Math.PI/3))*r),r,0,0,Math.PI*2);ctx.strokeStyle='rgba(24,217,154,.22)';ctx.stroke();}
-  // Small nodes on the globe
-  for(let i=0;i<18;i++){const a=i*2.399+angle,lat=Math.sin(i*1.7)*.85;const x=cx+Math.cos(a)*r*Math.sqrt(1-lat*lat),y=cy+lat*r;ctx.beginPath();ctx.fillStyle='rgba(95,255,195,.8)';ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fill();}
-  angle+=.003;
-  if(!reduced)raf=requestAnimationFrame(draw);
- }
- resize();draw();
- window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();if(!reduced)draw();});
+ if('IntersectionObserver' in window){const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}),{rootMargin:'-30% 0px -60% 0px'});sections.forEach(section=>sectionObserver.observe(section));}
+ const topBtn=document.getElementById('topBtn');window.addEventListener('scroll',()=>{topBtn.style.display=window.scrollY>400?'block':'none';},{passive:true});topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+ const canvas=document.getElementById('networkCanvas'),ctx=canvas.getContext('2d'),hero=document.querySelector('.hero');let width=0,height=0,particles=[],raf=0,angle=0,dpr=1;
+ function resize(){const rect=hero.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.max(35,Math.min(75,Math.floor(width/14)));particles=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.6}));}
+ function draw(){ctx.clearRect(0,0,width,height);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;for(let j=i+1;j<particles.length;j++){const q=particles[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<105){ctx.beginPath();ctx.strokeStyle=`rgba(24,217,154,${.19*(1-dist/105)})`;ctx.lineWidth=.7;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}ctx.beginPath();ctx.fillStyle='rgba(72,255,190,.8)';ctx.shadowColor='#18d99a';ctx.shadowBlur=8;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
+ const cx=width*.78,cy=height*.51,r=Math.min(width*.205,height*.34,190);const glow=ctx.createRadialGradient(cx,cy,r*.1,cx,cy,r*1.25);glow.addColorStop(0,'rgba(0,180,125,.10)');glow.addColorStop(.75,'rgba(0,180,125,.035)');glow.addColorStop(1,'rgba(0,180,125,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,r*1.25,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(24,217,154,.32)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();for(let k=1;k<=3;k++){ctx.beginPath();ctx.ellipse(cx,cy,r,r*k/4,0,0,Math.PI*2);ctx.strokeStyle='rgba(24,217,154,.18)';ctx.stroke();}for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(cx,cy,Math.max(8,Math.abs(Math.cos(angle+k*Math.PI/3))*r),r,0,0,Math.PI*2);ctx.strokeStyle='rgba(24,217,154,.22)';ctx.stroke();}for(let i=0;i<18;i++){const a=i*2.399+angle,lat=Math.sin(i*1.7)*.85,x=cx+Math.cos(a)*r*Math.sqrt(1-lat*lat),y=cy+lat*r;ctx.beginPath();ctx.fillStyle='rgba(95,255,195,.8)';ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fill();}angle+=.003;if(!reduced)raf=requestAnimationFrame(draw);}
+ resize();draw();window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();if(!reduced)draw();});
 })();
 </script>
 </body>
 </html>
->>>>>>> a9c37af06f8d292ce6080406258f80011be9bf76
