@@ -107,6 +107,23 @@ footer{border-color:#242b49}
   <article class="card"><h3>04. Monitoring Concepts</h3><p class="muted">Explore connectivity checks and ping-monitoring concepts to understand whether a host is reachable.</p></article>
  </div>
 </div></section></main><footer>© 2026 ANUGRAH T V | Cybersecurity Portfolio</footer>
+ 
+<div class="modal" id="projectModal">
+  <div class="modal-box">
+    <button class="close" id="closeModal" type="button">&times;</button>
+
+    <h3>Web Based Network Scanner</h3>
+
+    <p>A Python Flask-based web application for authorised network scanning.</p>
+
+    <p><strong>Technologies:</strong> Python, Flask, Nmap, HTML, CSS</p>
+
+    <p><strong>Features:</strong> Host Discovery, Port Scanning, Service Information, Ping Monitoring.</p>
+
+    <button class="btn" id="modalDone" type="button">Close</button>
+  </div>
+</div>
+
 <script>(()=>{const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false');}));
 const typing=document.getElementById('typingText');if(typing&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const words=['Cybersecurity','Network Security','Security Operations'];let w=0,n=0,del=false;function type(){let word=words[w];typing.textContent=word.substring(0,n);if(!del){n++;if(n>word.length){del=true;setTimeout(type,1300);return;}}else{n--;if(n<0){n=0;del=false;w=(w+1)%words.length;}}setTimeout(type,del?45:90);}type();}
 const modal=document.getElementById('projectModal');if(modal){const close=()=>modal.classList.remove('open');document.getElementById('projectBtn').addEventListener('click',()=>modal.classList.add('open'));document.getElementById('closeModal').addEventListener('click',close);document.getElementById('modalDone').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});}
